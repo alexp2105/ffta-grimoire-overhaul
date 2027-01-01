@@ -37,6 +37,9 @@
 // This is an isolated upstream-supported gameplay change; it does not alter laws or level growth.
 #define stealShoes
 
+// Build #3: expand HP/MP display to four digits (display-only; stat caps unchanged).
+#define morePointDigits
+
 // Deliberately disabled:
 // - noJudges removes laws entirely; the design calls for a reworked optional-law system.
 // - noStatVariance changes progression balance and should be evaluated separately.
