@@ -6,6 +6,8 @@ Last reviewed: 2027-01-01
 
 - [x] Created a separate branch for the GBA ROM-hack track.
 - [x] Added the feature specification and acceptance criteria.
+- [x] Original USA ROM located and identity-checked (16 MiB; SHA-1 matches expected AFXE dump).
+- [x] Upstream Event Assembler engine-hack source located and inspected.
 - [ ] ROM-hack source integrated into this branch.
 - [ ] Reproducible assembler toolchain configured.
 - [ ] Baseline ROM build completed.
