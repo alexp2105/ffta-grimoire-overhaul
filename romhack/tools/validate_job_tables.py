@@ -14,6 +14,12 @@ def read(name: str) -> str:
 
 def indexed_rows(source: str, pattern: str, label: str, expected: int) -> list[int]:
     ids = [int(x, 16) for x in re.findall(pattern, source, re.MULTILINE)]
+    # The upstream ability table intentionally defines job 0x1E twice:
+    # the first row is a conditional Viera Red Mage override; the second is fallback.
+    if label == "job ability table" and len(ids) == expected + 1 and ids.count(0x1E) == 2:
+        duplicate = ids.index(0x1E) + 1
+        if ids[duplicate] == 0x1E:
+            ids.pop(duplicate)
     wanted = list(range(expected))
     if ids != wanted:
         raise SystemExit(
