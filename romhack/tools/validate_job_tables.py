@@ -55,6 +55,9 @@ def main() -> None:
     if not race_tokens or race_tokens[0] != "BYTE":
         raise SystemExit("FAIL: equipRaces is not a BYTE list")
     race_ids = [int(token, 0) for token in race_tokens[1:]]
+    # equipRaces is a zero-terminated BYTE list; the final 0 is not a race page.
+    if race_ids and race_ids[-1] == 0:
+        race_ids.pop()
     if race_ids != [1, 2, 3, 4, 5]:
         raise SystemExit(f"FAIL: expected the five existing race pages [1,2,3,4,5], got {race_ids}")
     print("PASS: five existing playable race pages are present")
