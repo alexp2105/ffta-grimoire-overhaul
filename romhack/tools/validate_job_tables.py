@@ -45,7 +45,7 @@ def main() -> None:
     race_match = re.search(r"^equipRaces:\s*\n([^\n]+)", data, re.MULTILINE)
     if not race_match:
         raise SystemExit("FAIL: equipRaces list was not found")
-    race_ids = [int(token, 0) for token in race_match.group(1).split()]
+    race_tokens = race_match.group(1).strip().split()\n    if not race_tokens or race_tokens[0] != "BYTE":\n        raise SystemExit("FAIL: equipRaces is not a BYTE list")\n    race_ids = [int(token, 0) for token in race_tokens[1:]]
     if race_ids != [1, 2, 3, 4, 5]:
         raise SystemExit(f"FAIL: expected the five existing race pages [1,2,3,4,5], got {race_ids}")
     print("PASS: five existing playable race pages are present")
