@@ -1,0 +1,53 @@
+// FFTA Grimoire Overhaul — candidate engine foundation configuration
+// Based on the documented upstream FFTA_Engine_Hacks buildfile.
+// This configuration is a starting point and MUST be assembled/tested before release.
+
+#ifndef FreeSpace
+  #define FreeSpace 0xA39920
+  ORG FreeSpace
+#endif
+
+#include "Extensions/Hack Installation.txt"
+
+// Core progression and usability foundations.
+#define installJPLearn
+#define installMovementAbilities
+#define install1bitAbilities
+#define customNames
+#define installMorphingMorphersMorph
+#define fixMorpherAnimations
+#define installManualSorting
+#define quickStart
+#define skipIntroCutscene
+
+// Put missions first in the pub menu, followed by quit, then rumors.
+#define customPub
+#ifdef customPub
+  #define pubRumors 0
+  #define pubMissions 1
+  #define pubQuit 2
+  #define publeave 3
+  #define firstPubOption pubMissions
+  #define secondPubOption pubQuit
+  #define thirdPubOption pubRumors
+  #define fourthPubOption publeave
+#endif
+
+// Deliberately disabled for the first baseline:
+// - noJudges removes laws entirely; the design calls for a reworked optional-law system.
+// - noStatVariance changes progression balance and should be evaluated separately.
+// - installFFTDeath / installIronman materially alter failure and permadeath behavior.
+// - newLevelUp and other experimental options require dedicated regression testing.
+
+#include "Engine Hacks/_MasterHackInstaller.event"
+
+MESSAGE "Used hax space ends at" currentOffset
+
+#include "Text/_MasterTextInstaller.event"
+
+MESSAGE "Used text space ends at" currentOffset
+
+MESSAGE "Used free space ends at" currentOffset
+
+ALIGN 16
+WORD 0 0 0 0
