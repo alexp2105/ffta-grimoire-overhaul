@@ -33,7 +33,11 @@
   #define fourthPubOption publeave
 #endif
 
-// Deliberately disabled for the first baseline:
+// Build #2: expand accessory-steal support to include shoes.
+// This is an isolated upstream-supported gameplay change; it does not alter laws or level growth.
+#define stealShoes
+
+// Deliberately disabled:
 // - noJudges removes laws entirely; the design calls for a reworked optional-law system.
 // - noStatVariance changes progression balance and should be evaluated separately.
 // - installFFTDeath / installIronman materially alter failure and permadeath behavior.
