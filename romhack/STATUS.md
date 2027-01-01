@@ -8,7 +8,7 @@ Last reviewed: 2027-01-01
 - [x] Added the feature specification and acceptance criteria.
 - [x] Original USA ROM located and identity-checked (16 MiB; SHA-1 matches expected AFXE dump).
 - [x] Upstream Event Assembler engine-hack source located and inspected.
-- [ ] ROM-hack source integrated into this branch.
+- [x] Added a candidate Event Assembler buildfile for the first engine foundation pass (not yet assembled).
 - [ ] Reproducible assembler toolchain configured.
 - [ ] Baseline ROM build completed.
 - [ ] BPS patch generated.
